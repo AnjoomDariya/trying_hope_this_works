@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Who's Your Christmas Friend? 🎄{% endblock %}
+
+{% block content %}
+<section class="card-container login-section">
+  <div class="festive-card login-card">
+    <div class="card-corner-ornament ornament-tl" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <path d="M24 4 L27.5 16.5 L40 16.5 L30 24 L33.5 36.5 L24 29 L14.5 36.5 L18 24 L8 16.5 L20.5 16.5 Z" fill="#E6B84C" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="card-corner-ornament ornament-tr" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <circle cx="18" cy="28" r="10" fill="#B22234"/>
+        <circle cx="30" cy="24" r="9" fill="#1D5A3B"/>
+        <path d="M16 18 Q24 8 32 15" stroke="#E6B84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="hero-illustration" aria-hidden="true">
+      <!-- Crisp Christmas Tree, Bells & Gifts SVG -->
+      <svg viewBox="0 0 220 130" class="holiday-svg">
+        <defs>
+          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE89E" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#E6B84C" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Soft glow behind star -->
+        <circle cx="110" cy="20" r="22" fill="url(#starGlow)" />
+        <!-- Tree trunk -->
+        <rect x="102" y="96" width="16" height="22" rx="3" fill="#5D3A1A"/>
+        <!-- Tree tiers -->
+        <polygon points="110,22 68,62 152,62" fill="#1D5A3B"/>
+        <polygon points="110,38 56,82 164,82" fill="#15472E"/>
+        <polygon points="110,56 44,104 176,104" fill="#0F3824"/>
+        <!-- Garland gold curve -->
+        <path d="M77 56 Q110 70 143 56" stroke="#E6B84C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M63 78 Q110 95 157 78" stroke="#E6B84C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- Tree ornaments -->
+        <circle cx="96" cy="54" r="4" fill="#C92A3E"/>
+        <circle cx="126" cy="52" r="3.8" fill="#FFD76A"/>
+        <circle cx="84" cy="76" r="4.2" fill="#FFD76A"/>
+        <circle cx="114" cy="74" r="4.5" fill="#C92A3E"/>
+        <circle cx="136" cy="79" r="3.8" fill="#FDF6E9"/>
+        <circle cx="72" cy="96" r="4.5" fill="#C92A3E"/>
+        <circle cx="104" cy="94" r="4" fill="#FFD76A"/>
+        <circle cx="132" cy="96" r="4.5" fill="#C92A3E"/>
+        <circle cx="152" cy="95" r="3.8" fill="#FFD76A"/>
+        <!-- Top Star -->
+        <polygon points="110,6 113.8,14.5 123,15.5 116,21.5 118,30.5 110,25.8 102,30.5 104,21.5 97,15.5 106.2,14.5" fill="#FFD76A"/>
+        <!-- Left Gift Box -->
+        <rect x="30" y="92" width="28" height="26" rx="4" fill="#B22234"/>
+        <rect x="28" y="88" width="32" height="7" rx="2.5" fill="#C92A3E"/>
+        <rect x="41" y="88" width="6" height="30" fill="#E6B84C"/>
+        <path d="M44 88 C39 81, 33 84, 38 88 C43 84, 49 81, 44 88" fill="#FFD76A"/>
+        <!-- Right Gift Box -->
+        <rect x="162" y="96" width="26" height="22" rx="4" fill="#E6B84C"/>
+        <rect x="160" y="92" width="30" height="6.5" rx="2.5" fill="#FFD76A"/>
+        <rect x="172" y="92" width="5.5" height="26" fill="#B22234"/>
+        <!-- Little Festive Bell -->
+        <g transform="translate(178, 30) rotate(14)">
+          <path d="M10 2 C5 2 3 7 3 13 L1 16 L19 16 L17 13 C17 7 15 2 10 2 Z" fill="#E6B84C"/>
+          <circle cx="10" cy="17.5" r="2.2" fill="#B22234"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="eyebrow-badge">
+      <span>Secret Santa &bull; Holiday Draw</span>
+    </div>
+
+    <h1 class="main-heading">Who's Your Christmas Friend? 🎄</h1>
+    <p class="subtitle">
+      Enter your registered name below to step up to the festive wheel and discover
+      who you'll be surprising this Christmas.
+    </p>
+
+    <form id="login-form" class="login-form" novalidate>
+      <div class="input-group">
+        <label for="participant-name" class="input-label">Your Registered Name</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">🎅</span>
+          <input
+            type="text"
+            id="participant-name"
+            name="name"
+            class="text-input"
+            placeholder="e.g. Ashtami"
+            autocomplete="off"
+            autocapitalize="words"
+            maxlength="100"
+            required
+            autofocus
+          />
+        </div>
+      </div>
+
+      <div id="login-error" class="alert alert-error hidden" role="alert" aria-live="polite"></div>
+
+      <button type="submit" id="login-btn" class="btn btn-primary btn-lg btn-block">
+        <span class="btn-text">Let's Go!</span>
+        <span class="btn-spinner hidden" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <div class="status-pill-row">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>
+          {% if total_count > 0 %}
+            {{ remaining_count }} of {{ total_count }} participant{{ '' if total_count == 1 else 's' }} yet to spin
+          {% else %}
+            No participants registered yet
+          {% endif %}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

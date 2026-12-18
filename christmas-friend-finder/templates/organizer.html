@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Organizer Panel &bull; Christmas Friend Finder{% endblock %}
+
+{% block content %}
+<section class="card-container organizer-section">
+  <div class="festive-card organizer-card">
+    <div class="organizer-header">
+      <div>
+        <div class="eyebrow-badge"><span>Event Setup</span></div>
+        <h1 class="organizer-heading">Organizer Panel 🎄</h1>
+        <p class="organizer-subtitle">
+          Manage the guest list or reset the draw. Individual friend pairings are always kept strictly private.
+        </p>
+      </div>
+      {% if is_authed %}
+      <a href="{{ url_for('completed_page') if device_locked else url_for('login_page') }}" class="btn-chip btn-chip-ghost">
+        &larr; {% if device_locked %}Completion Screen{% else %}Back to Login{% endif %}
+      </a>
+      {% elif device_locked %}
+      <a href="{{ url_for('completed_page') }}" class="btn-chip btn-chip-ghost">&larr; Back</a>
+      {% else %}
+      <a href="{{ url_for('login_page') }}" class="btn-chip btn-chip-ghost">&larr; Back to Login</a>
+      {% endif %}
+    </div>
+
+    {% if not is_authed %}
+    <form id="organizer-auth-form" class="organizer-auth-form" novalidate>
+      <div class="input-group">
+        <label for="organizer-pin" class="input-label">Organizer Passcode</label>
+        <input
+          type="password"
+          id="organizer-pin"
+          class="text-input text-input-no-icon"
+          placeholder="Enter organizer passcode"
+          required
+        />
+      </div>
+      <div id="organizer-auth-error" class="alert alert-error hidden" role="alert"></div>
+      <button type="submit" class="btn btn-primary btn-lg">Unlock Organizer Panel</button>
+    </form>
+    {% else %}
+    <div class="organizer-controls">
+      <div class="device-control-card {% if device_locked %}is-locked{% endif %}">
+        <div class="device-control-copy">
+          <h2 class="device-control-title">
+            {% if device_locked %}
+              Device Locked on Completion Screen
+            {% else %}
+              Device Session Control
+            {% endif %}
+          </h2>
+          <p class="device-control-text">
+            {% if device_locked %}
+              The previous participant finished their turn. Reset this device to return to the login screen for the next person. All completed assignments remain permanently saved.
+            {% else %}
+              Clear this device's active participant session and return to the login screen without modifying or deleting any saved assignments.
+            {% endif %}
+          </p>
+        </div>
+        <button type="button" id="reset-device-btn" class="btn btn-primary">
+          Reset Device for Next Participant
+        </button>
+      </div>
+
+      <form id="add-participant-form" class="add-participant-row" novalidate>
+        <input
+          type="text"
+          id="new-participant-name"
+          class="text-input text-input-no-icon"
+          placeholder="Add a participant name..."
+          maxlength="100"
+          required
+        />
+        <button type="submit" class="btn btn-gold">Add Friend</button>
+      </form>
+
+      <div id="organizer-feedback" class="alert hidden" role="status"></div>
+
+      <div class="participants-table-wrap">
+        <table class="participants-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Spun Wheel?</th>
+              <th>In Selection Pool?</th>
+              <th class="col-actions">Action</th>
+            </tr>
+          </thead>
+          <tbody id="participants-tbody">
+            {% for p in participants %}
+            <tr data-id="{{ p.participant_id }}">
+              <td class="cell-name">{{ p.participant_name }}</td>
+              <td>
+                {% if p.has_drawn %}
+                  <span class="pill pill-done">Yes</span>
+                {% else %}
+                  <span class="pill pill-pending">Waiting</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if p.is_available %}
+                  <span class="pill pill-available">Available</span>
+                {% else %}
+                  <span class="pill pill-taken">Selected</span>
+                {% endif %}
+              </td>
+              <td class="col-actions">
+                <button
+                  type="button"
+                  class="btn-link-danger delete-participant-btn"
+                  data-id="{{ p.participant_id }}"
+                  data-name="{{ p.participant_name }}"
+                >
+                  Remove
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="organizer-footer-actions">
+        <button type="button" id="reset-event-btn" class="btn btn-danger-outline">
+          Reset All Draws
+        </button>
+        <button type="button" id="organizer-logout-btn" class="btn-chip btn-chip-ghost">
+          Lock Organizer Panel
+        </button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/organizer.js') }}"></script>
+{% endblock %}

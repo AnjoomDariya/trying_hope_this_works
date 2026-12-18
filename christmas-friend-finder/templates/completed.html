@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Turn Complete &bull; Christmas Friend Finder 🎄{% endblock %}
+
+{% block body_class %}completed-page{% endblock %}
+
+{% block content %}
+<section class="card-container completed-section">
+  <div class="festive-card completed-card">
+    <div class="card-corner-ornament ornament-tl" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <path d="M24 4 L27.5 16.5 L40 16.5 L30 24 L33.5 36.5 L24 29 L14.5 36.5 L18 24 L8 16.5 L20.5 16.5 Z" fill="#E6B84C" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="card-corner-ornament ornament-tr" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <circle cx="18" cy="28" r="10" fill="#B22234"/>
+        <circle cx="30" cy="24" r="9" fill="#1D5A3B"/>
+        <path d="M16 18 Q24 8 32 15" stroke="#E6B84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="completed-illustration" aria-hidden="true">
+      <div class="completed-halo"></div>
+      <svg viewBox="0 0 160 140" class="completed-svg">
+        <defs>
+          <radialGradient id="doneGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE89E" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#E6B84C" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="80" cy="70" r="58" fill="url(#doneGlow)" opacity="0.35"/>
+        <!-- Decorative wreath ring -->
+        <circle cx="80" cy="70" r="46" fill="rgba(23, 78, 51, 0.9)" stroke="#E6B84C" stroke-width="3.5"/>
+        <circle cx="80" cy="70" r="38" fill="none" stroke="rgba(255, 232, 158, 0.35)" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <!-- Checkmark -->
+        <path
+          class="completed-check"
+          d="M58 71 L73 86 L104 53"
+          fill="none"
+          stroke="#FFD76A"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- Festive berries / ornaments on wreath -->
+        <circle cx="80" cy="24" r="5" fill="#C92A3E" stroke="#FFE89E" stroke-width="1.5"/>
+        <circle cx="34" cy="70" r="4" fill="#FFD76A"/>
+        <circle cx="126" cy="70" r="4" fill="#FFD76A"/>
+        <circle cx="48" cy="38" r="3.5" fill="#FDF6E9"/>
+        <circle cx="112" cy="38" r="3.5" fill="#FDF6E9"/>
+        <!-- Sparkles -->
+        <g class="gift-sparkles">
+          <path d="M22 34 L24.5 41 L31 43.5 L24.5 46 L22 53 L19.5 46 L13 43.5 L19.5 41 Z" fill="#FFD76A"/>
+          <path d="M138 90 L140 95.5 L145.5 97.5 L140 99.5 L138 105 L136 99.5 L130.5 97.5 L136 95.5 Z" fill="#FFE89E"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="eyebrow-badge">
+      <span>Saved &amp; Locked</span>
+    </div>
+
+    <h1 class="main-heading completed-heading">Your turn is complete! 🎄</h1>
+    <p class="completed-instruction">
+      Please pass the device to the organizer.
+    </p>
+
+    <div class="result-notice completed-notice">
+      <span aria-hidden="true">🔒</span>
+      <span>
+        Your Christmas Friend assignment has been permanently saved and kept private.
+        Only the organizer can reset this device for the next participant.
+      </span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/completed.js') }}"></script>
+{% endblock %}

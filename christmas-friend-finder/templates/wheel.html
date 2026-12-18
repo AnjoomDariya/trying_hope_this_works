@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Spin the Christmas Wheel 🎄{% endblock %}
+
+{% block content %}
+<canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+<section class="card-container wheel-section">
+  <div class="festive-card wheel-card">
+    <div class="wheel-topbar">
+      <div class="user-badge">
+        <span class="user-badge-icon" aria-hidden="true">🎄</span>
+        <span>Hello, <strong>{{ participant.participant_name }}</strong>!</span>
+      </div>
+      <div class="wheel-topbar-actions">
+        <button type="button" id="sound-toggle" class="btn-chip" aria-pressed="true" title="Toggle festive wheel sounds">
+          <span id="sound-icon" aria-hidden="true">🔔</span>
+          <span id="sound-label">Sound On</span>
+        </button>
+        <a href="{{ url_for('logout') }}" id="switch-user-link" class="btn-chip btn-chip-ghost">
+          Not you? Switch
+        </a>
+      </div>
+    </div>
+
+    <div class="wheel-header">
+      <h1 class="wheel-heading">Spin for Your Christmas Friend</h1>
+      <p class="wheel-subtitle">
+        Your own name is safely tucked away for this spin. Names stay blurred until the wheel lands on your match!
+      </p>
+    </div>
+
+    <div class="wheel-stage">
+      <!-- Prominent Top Pointer -->
+      <div class="wheel-pointer-wrap" id="wheel-pointer" aria-hidden="true">
+        <svg viewBox="0 0 64 74" class="pointer-svg">
+          <defs>
+            <linearGradient id="pointerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE89E"/>
+              <stop offset="50%" stop-color="#E6B84C"/>
+              <stop offset="100%" stop-color="#A87414"/>
+            </linearGradient>
+            <filter id="pointerShadow" x="-25%" y="-20%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.45"/>
+            </filter>
+          </defs>
+          <path
+            d="M32 70 L10 24 C6 14 14 4 32 4 C50 4 58 14 54 24 Z"
+            fill="url(#pointerGold)"
+            stroke="#5C1118"
+            stroke-width="3"
+            filter="url(#pointerShadow)"
+          />
+          <circle cx="32" cy="22" r="9" fill="#9E1B28" stroke="#FFE89E" stroke-width="2.5"/>
+          <circle cx="32" cy="22" r="3.5" fill="#FFE89E"/>
+        </svg>
+      </div>
+
+      <!-- Canvas Wheel Container -->
+      <div class="wheel-canvas-frame">
+        <canvas id="wheel-canvas" width="520" height="520" aria-label="Christmas Friend Spinning Wheel"></canvas>
+      </div>
+    </div>
+
+    <div id="wheel-error" class="alert alert-error hidden" role="alert" aria-live="polite"></div>
+
+    <div class="wheel-cta-wrap" id="wheel-cta-wrap">
+      <button type="button" id="spin-btn" class="btn btn-gold btn-spin" {% if available_count == 0 %}disabled{% endif %}>
+        <span class="btn-text">SPIN THE WHEEL!</span>
+        <span class="btn-spinner hidden" aria-hidden="true"></span>
+      </button>
+      <p class="wheel-pool-caption" id="pool-caption">
+        {{ available_count }} mystery Christmas friend{{ '' if available_count == 1 else 's' }} on the wheel
+      </p>
+    </div>
+
+    <!-- Festive Result Section (revealed only after the wheel stops) -->
+    <div id="wheel-result-section" class="wheel-result-section hidden" aria-live="polite">
+      <div class="gift-reveal-stage" aria-hidden="true">
+        <div class="gift-halo"></div>
+        <svg viewBox="0 0 160 150" class="gift-svg">
+          <g class="gift-sparkles">
+            <path d="M26 42 L29 50 L37 53 L29 56 L26 64 L23 56 L15 53 L23 50 Z" fill="#FFD76A"/>
+            <path d="M134 36 L136.5 42 L143 44.5 L136.5 47 L134 53 L131.5 47 L125 44.5 L131.5 42 Z" fill="#FFE89E"/>
+            <circle cx="44" cy="24" r="3.2" fill="#E6B84C"/>
+            <circle cx="118" cy="22" r="2.8" fill="#FDF6E9"/>
+          </g>
+          <rect x="34" y="64" width="92" height="72" rx="8" fill="#B22234" stroke="#6E101B" stroke-width="2"/>
+          <rect x="71" y="64" width="18" height="72" fill="#E6B84C"/>
+          <rect x="34" y="92" width="92" height="14" fill="#E6B84C"/>
+          <g class="gift-lid">
+            <rect x="28" y="48" width="104" height="20" rx="6" fill="#C92A3E" stroke="#6E101B" stroke-width="2"/>
+            <rect x="70" y="48" width="20" height="20" fill="#FFD76A"/>
+            <path d="M80 48 C66 26, 44 36, 62 48 Z" fill="#FFD76A" stroke="#C5932B" stroke-width="1.5"/>
+            <path d="M80 48 C94 26, 116 36, 98 48 Z" fill="#FFD76A" stroke="#C5932B" stroke-width="1.5"/>
+            <circle cx="80" cy="46" r="6" fill="#E6B84C" stroke="#C5932B" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="result-reveal-content">
+        <p class="result-intro">🎄 Your Christmas Friend is...</p>
+        <div class="revealed-name-banner">
+          <span class="revealed-name" id="revealed-friend-name"></span>
+          <span class="revealed-gift-emoji" aria-hidden="true">🎁</span>
+        </div>
+        <p class="result-tagline">Make their Christmas special!</p>
+
+        <div class="result-notice">
+          <span aria-hidden="true">🔒</span>
+          <span>
+            This assignment is permanently saved and private to you. All other names remain hidden!
+          </span>
+        </div>
+
+        <form action="{{ url_for('complete_turn') }}" method="post" class="result-actions">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span>Done &amp; Pass the Device</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="wheel-bootstrap" type="application/json">
+{{ {"participant_name": participant.participant_name, "available_count": available_count} | tojson }}
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wheel.js') }}"></script>
+{% endblock %}
